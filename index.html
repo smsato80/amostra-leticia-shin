@@ -532,7 +532,8 @@ footer p{margin-top:8px}
     if(reduz){ mostraTitulo(); }
     else {
       ws.forEach(function(w, i){ w.style.transitionDelay = (i * 70) + 'ms'; });
-      setTimeout(mostraTitulo, 3400);
+      var semAbertura = document.documentElement.classList.contains('sem-abertura');
+      setTimeout(mostraTitulo, semAbertura ? 250 : 3400);
       setTimeout(mostraTitulo, 7000);
       ['pointerdown','wheel','touchstart'].forEach(function(ev){
         window.addEventListener(ev, function(){ setTimeout(mostraTitulo, 350); }, {once:true, passive:true});
