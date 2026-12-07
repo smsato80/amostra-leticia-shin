@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letícia Shin | Psicóloga no Japão · Terapia para a comunidade latina</title>
+<meta name="description" content="Terapia em português e espanhol para a comunidade latina no Japão. Atendimento presencial em Honjō, Saitama, e online. Meu trabalho é cuidar de você.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Letícia Shin | Psicóloga no Japão">
+<meta property="og:description" content="Terapia para a comunidade latina no Japão. Presencial em Honjō, Saitama, e online. Meu trabalho é cuidar de você.">
+<meta property="og:image" content="https://smsato80.github.io/amostra-leticia-shin/assets/og.jpg">
+<meta property="og:url" content="https://smsato80.github.io/amostra-leticia-shin/">
+<meta name="theme-color" content="#f9eef0">
+<link rel="icon" href="data:,">
+<script>try{if(localStorage.getItem('leticiaAberturaVista')){document.documentElement.classList.add('sem-abertura')}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#f9eef0; --blush2:#f4dde2; --blush3:#eed0d7;
+  --rose:#b0516d; --rose-deep:#8c3a52; --rose-soft:#d89aa9;
+  --ink:#46303a; --ink-soft:#6f5560;
+  --paper:#fffaf8; --night:#37202a; --night2:#2a161f;
+  --cream:#fff8f3;
+  --sombra:0 24px 60px rgba(140,58,82,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;background:var(--blush);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+::selection{background:var(--rose);color:#fff}
+
+/* ---------- barra de progresso ---------- */
+#progresso{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rose-soft),var(--rose));z-index:200;border-radius:0 3px 3px 0}
+
+/* ---------- cabeçalho ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,250,248,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush3)}
+.header-in{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.28rem;color:var(--ink);text-decoration:none;line-height:1.05}
+.logo small{display:block;font-family:'Nunito Sans',sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.24em;color:var(--rose);text-transform:uppercase;margin-top:3px}
+nav{margin-left:auto;display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:700;font-size:.92rem;color:var(--ink-soft)}
+nav a:hover{color:var(--rose-deep)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--rose);color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 12px 26px rgba(176,81,109,.32);transition:background .3s,transform .3s;will-change:transform}
+.btn:hover{background:var(--rose-deep)}
+.btn.zap{background:#3d9970;box-shadow:0 12px 26px rgba(61,153,112,.30)}
+.btn.zap:hover{background:#2f7d5a}
+.btn-header{padding:10px 19px;font-size:.88rem}
+@media(max-width:820px){nav{display:none}.btn-header{margin-left:auto}}
+
+/* ---------- abertura cinematográfica ---------- */
+.abertura{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 120% at 50% 30%,#472a36 0%,var(--night) 55%,var(--night2) 100%);display:flex;align-items:center;justify-content:center;animation:aberturaSome .8s ease 5.2s forwards}
+.sem-abertura .abertura{display:none}
+.abertura.saindo{transition:transform .45s ease,opacity .45s ease;transform:translateY(-100%);opacity:.4}
+.abertura.fim{transition:transform 1s cubic-bezier(.7,0,.2,1);transform:translateY(-100%)}
+.ab-in{text-align:center;padding:24px;max-width:640px}
+.ab-fio{width:min(420px,78vw);margin:0 auto 8px}
+.ab-fio .no{stroke:#c98a9c;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:desenha 1.15s ease .15s forwards,fioSome .5s ease 1.55s forwards}
+.ab-fio .calmo{stroke:#e9b7c3;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:desenha 1.3s ease 1.75s forwards}
+.ab-fio .rosto{opacity:0;animation:rostoVem .6s ease 2.95s forwards}
+.ab-fio .rosto circle,.ab-fio .rosto path{stroke:#e9b7c3;stroke-width:2.4;fill:none;stroke-linecap:round}
+@keyframes desenha{to{stroke-dashoffset:0}}
+@keyframes fioSome{to{opacity:0}}
+@keyframes rostoVem{to{opacity:1}}
+.ab-nome{font-family:'Fraunces',serif;font-size:clamp(2.4rem,7vw,3.6rem);font-weight:600;color:var(--cream);letter-spacing:.01em;filter:blur(12px);opacity:0;animation:emerge 1.1s ease 2s forwards}
+.ab-sub{font-size:.72rem;font-weight:800;letter-spacing:.34em;color:var(--rose-soft);text-transform:uppercase;margin-top:10px;opacity:0;animation:emerge 1s ease 2.35s forwards}
+.ab-frase{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.15rem,3.4vw,1.5rem);color:#f3d9de;margin-top:20px;opacity:0;animation:emerge 1s ease 2.7s forwards}
+.ab-linha{width:64px;height:2px;background:var(--rose-soft);margin:22px auto 0;border-radius:2px;transform:scaleX(0);animation:linhaCresce .8s ease 2.55s forwards}
+@keyframes emerge{to{filter:blur(0);opacity:1}}
+@keyframes linhaCresce{to{transform:scaleX(1)}}
+@keyframes aberturaSome{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.abertura{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--night)}
+.hero-foto{position:absolute;inset:0}
+.hero-foto img{width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.13)}}
+.hero-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,24,33,.56) 0%,rgba(46,24,33,.34) 38%,rgba(46,24,33,.68) 78%,rgba(46,24,33,.84) 100%)}
+.hero .selo-foto{bottom:78px}
+.hero-veu2{position:absolute;inset:0;background:radial-gradient(90% 60% at 30% 78%,rgba(46,24,33,.42),transparent 70%)}
+.hero-in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:150px 22px 120px;width:100%}
+.kicker{font-size:.74rem;font-weight:800;letter-spacing:.30em;text-transform:uppercase;color:#f0c4cf}
+.hero h1{font-size:clamp(2rem,5.6vw,3.9rem);line-height:1.16;font-weight:600;color:var(--cream);max-width:15em;margin:18px 0 6px;text-shadow:0 2px 26px rgba(20,8,13,.45)}
+.hero h1 .w{display:inline-block}
+.hero-autor{font-family:'Fraunces',serif;font-style:italic;color:#f0c4cf;font-size:1.05rem}
+.hero-lead{color:#f7e8ea;font-size:clamp(1.02rem,2.2vw,1.22rem);max-width:34em;margin:20px 0 30px;text-shadow:0 1px 14px rgba(20,8,13,.5)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn-claro{background:rgba(255,250,248,.14);color:var(--cream);border:1.5px solid rgba(255,248,243,.65);box-shadow:none;backdrop-filter:blur(4px)}
+.btn-claro:hover{background:rgba(255,250,248,.28)}
+.selo-foto{position:absolute;right:14px;bottom:14px;z-index:3;background:rgba(42,22,31,.72);color:#f7e8ea;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:5px 11px;border-radius:999px;text-transform:uppercase}
+.pulso{position:relative}
+.pulso::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(255,255,255,.55);animation:pulso 2.6s ease-out infinite}
+@keyframes pulso{0%{transform:scale(.96);opacity:.9}70%{transform:scale(1.14);opacity:0}100%{opacity:0}}
+
+/* faixa de números */
+.numeros{position:relative;z-index:5;max-width:1020px;margin:-58px auto 0;padding:0 22px}
+.numeros-card{background:var(--night);border-radius:22px;box-shadow:var(--sombra);display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+.numero{padding:26px 16px;text-align:center;color:var(--cream)}
+.numero+.numero{border-left:1px solid rgba(240,196,207,.16)}
+.numero>span{font-family:'Fraunces',serif;font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:700;color:#f0c4cf;display:block;line-height:1}
+.numero small{display:block;margin-top:8px;font-size:.8rem;font-weight:700;color:#e9ccd3;letter-spacing:.04em}
+@media(max-width:560px){.numeros-card{grid-template-columns:1fr 1fr 1fr}.numero{padding:20px 6px}.numero small{font-size:.68rem}}
+
+/* marquee */
+.marquee{background:var(--blush);padding:34px 0 6px;overflow:hidden}
+.marquee-trilha{display:flex;gap:0;width:max-content;animation:marquee 36s linear infinite}
+.marquee span{font-family:'Fraunces',serif;font-style:italic;font-size:1.06rem;color:var(--rose-deep);padding:0 16px;white-space:nowrap}
+.marquee b{color:var(--rose-soft);font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* seções */
+section{padding:88px 22px}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker2{font-size:.72rem;font-weight:800;letter-spacing:.30em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;gap:12px}
+.kicker2::before{content:"";width:38px;height:2px;background:var(--rose);border-radius:2px}
+h2{font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:1.18;font-weight:600;margin:14px 0 18px;max-width:20em}
+.texto{color:var(--ink-soft);font-size:1.06rem;max-width:38em}
+.texto+.texto{margin-top:14px}
+
+/* sobre */
+.sobre-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+@media(max-width:860px){.sobre-grid{grid-template-columns:1fr;gap:34px}}
+.cortina{position:relative;overflow:hidden;border-radius:22px;box-shadow:var(--sombra)}
+.cortina img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.6s ease}
+.cortina::after{content:"";position:absolute;inset:0;background:var(--blush3);transform-origin:right;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.cortina.vis img{transform:scale(1)}
+.cortina.vis::after{transform:scaleX(0)}
+.cortina .selo-foto{bottom:12px;right:12px}
+.assinatura{margin-top:26px}
+.assinatura .nome{font-family:'Fraunces',serif;font-style:italic;font-size:1.5rem;color:var(--rose-deep)}
+.assinatura small{display:block;color:var(--ink-soft);font-weight:700;font-size:.82rem;letter-spacing:.06em;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.chip{border:1.5px solid var(--blush3);background:var(--paper);color:var(--ink-soft);font-weight:700;font-size:.85rem;padding:8px 15px;border-radius:999px}
+
+/* citação */
+.citacao{background:linear-gradient(160deg,var(--blush2),var(--blush) 60%);padding:80px 22px}
+.citacao-card{max-width:880px;margin:0 auto;background:rgba(255,250,248,.66);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(6px);border-radius:26px;padding:clamp(30px,5vw,54px);text-align:center;box-shadow:var(--sombra)}
+.citacao blockquote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.35;color:var(--ink)}
+.citacao cite{display:block;margin-top:20px;font-style:normal;font-weight:800;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
+.fio-scroll{width:min(360px,70vw);margin:0 auto 26px}
+.fio-scroll path{stroke:var(--rose);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;transition:stroke-dashoffset 2.4s ease .2s}
+.fio-scroll.vis path{stroke-dashoffset:0}
+
+/* atendimento */
+.atende-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px}
+@media(max-width:860px){.atende-grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:0 16px 44px rgba(140,58,82,.10);border:1px solid #f3e2e6;transform-style:preserve-3d;will-change:transform}
+.card .foto{position:relative;height:230px;overflow:hidden}
+.card .foto img{width:100%;height:100%;object-fit:cover}
+.card .corpo{padding:28px 28px 32px}
+.card h3{font-size:1.45rem;font-weight:600;margin-bottom:4px}
+.card .onde{font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+.card p{color:var(--ink-soft);font-size:1rem}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+@media(max-width:860px){.passos{grid-template-columns:1fr}}
+.passo{background:var(--paper);border:1px solid #f3e2e6;border-radius:18px;padding:22px}
+.passo b{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--rose-soft);display:block;line-height:1}
+.passo h4{font-family:'Fraunces',serif;font-size:1.08rem;margin:8px 0 6px}
+.passo p{color:var(--ink-soft);font-size:.95rem}
+
+/* para quem */
+.paraquem{background:var(--paper)}
+.pq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+@media(max-width:860px){.pq-grid{grid-template-columns:1fr}}
+.pq{background:var(--blush);border-radius:22px;padding:30px;border:1px solid var(--blush2)}
+.pq h3{font-size:1.35rem;font-weight:600;margin-bottom:8px}
+.pq p{color:var(--ink-soft);font-size:1rem}
+.pq-foto{grid-column:1/-1;padding:0;overflow:hidden;position:relative;border:0}
+.pq-foto img{width:100%;height:300px;object-fit:cover}
+.pq-foto .legenda{position:absolute;left:0;right:0;bottom:0;padding:34px 28px 20px;background:linear-gradient(transparent,rgba(46,24,33,.72));color:var(--cream);font-family:'Fraunces',serif;font-style:italic;font-size:1.12rem}
+
+/* conteúdo */
+.cont-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+@media(max-width:860px){.cont-grid{grid-template-columns:1fr}}
+.cont{background:var(--night);color:var(--cream);border-radius:22px;padding:30px;text-decoration:none;display:block;transition:transform .35s ease,box-shadow .35s ease}
+.cont:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
+.cont .plat{font-size:.74rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--rose-soft)}
+.cont .num{font-family:'Fraunces',serif;font-size:2.3rem;font-weight:700;margin:12px 0 2px;color:#f0c4cf}
+.cont .num small{font-size:1rem;font-family:'Nunito Sans',sans-serif;font-weight:700;color:#e9ccd3}
+.cont p{color:#ecdade;font-size:.97rem;margin-top:10px}
+.cont .vai{margin-top:18px;font-weight:800;font-size:.9rem;color:#fff}
+
+/* contato */
+.contato{background:linear-gradient(170deg,var(--night) 0%,var(--night2) 100%);color:var(--cream);text-align:center}
+.contato h2{margin-left:auto;margin-right:auto;color:var(--cream)}
+.contato .texto{color:#ecdade;margin:0 auto}
+.contato .kicker2{justify-content:center;color:var(--rose-soft)}
+.contato .kicker2::before{background:var(--rose-soft)}
+.contato-ctas{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.contato .tel{font-family:'Fraunces',serif;font-size:1.3rem;color:#f0c4cf}
+.redes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.redes a{border:1.5px solid rgba(240,196,207,.4);color:var(--cream);text-decoration:none;font-weight:700;font-size:.9rem;padding:10px 20px;border-radius:999px}
+.redes a:hover{background:rgba(240,196,207,.14)}
+
+/* rodapé */
+footer{background:var(--night2);color:#d9bcc4;padding:44px 22px 40px;text-align:center;font-size:.9rem}
+footer .f-nome{font-family:'Fraunces',serif;font-size:1.25rem;color:var(--cream)}
+footer p{margin-top:8px}
+.selo{margin:22px auto 0;max-width:560px;border:1px solid rgba(240,196,207,.30);border-radius:14px;padding:13px 18px;font-weight:700;color:#f0c4cf;font-size:.86rem}
+
+/* reveal endurecido: nada escondido sem JS */
+.js-rv [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.js-rv [data-rv].vis{opacity:1;transform:none}
+.js-rv .hero h1 .w{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.js-rv .hero h1 .w.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="progresso"></div>
+
+<!-- ABERTURA -->
+<div class="abertura" id="abertura" aria-hidden="true">
+  <div class="ab-in">
+    <svg class="ab-fio" viewBox="0 0 420 120" aria-hidden="true">
+      <path class="no" d="M14 70 C50 20 78 112 108 62 C132 22 150 100 178 60 C196 34 208 84 232 62 C252 44 262 74 282 62 C300 52 316 66 340 60 C362 55 386 62 406 58"/>
+      <path class="calmo" d="M14 66 C70 52 120 78 180 64 C240 50 300 76 356 62 C378 57 394 60 406 58"/>
+      <g class="rosto">
+        <circle cx="382" cy="34" r="17"/>
+        <path d="M374 36 q3.5 3 7 0 M388 36 q3.5 3 7 0 M375 43 q10 8 20 0"/>
+      </g>
+    </svg>
+    <div class="ab-nome">Letícia Shin</div>
+    <div class="ab-sub">Psicóloga no Japão</div>
+    <div class="ab-linha"></div>
+    <div class="ab-frase">Meu trabalho é cuidar de você.</div>
+  </div>
+</div>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#topo">Letícia Shin<small>Terapia no Japão</small></a>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#para-quem">Para quem</a>
+      <a href="#conteudo">Conteúdo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-header" href="https://wa.me/817013277497" target="_blank" rel="noopener" id="btnHeaderZap">WhatsApp</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="topo" style="padding:0">
+  <div class="hero-foto"><img src="assets/sala.jpg" alt="Sala de atendimento acolhedora, com sofá, almofadas e plantas" fetchpriority="high"></div>
+  <div class="hero-veu"></div>
+  <div class="hero-veu2"></div>
+  <div class="hero-in">
+    <div class="kicker" data-rv>Psicóloga e psicanalista · Honjō, Saitama</div>
+    <h1 data-split>Às vezes, para pertencer a um lugar novo, é preciso poder sentir falta do antigo.</h1>
+    <div class="hero-autor" data-rv>Letícia Shin</div>
+    <p class="hero-lead" data-rv>Terapia em português e espanhol para a comunidade latina no Japão. Presencial em Honjō e online, para onde você estiver.</p>
+    <div class="hero-ctas" data-rv>
+      <a class="btn zap magnet pulso" href="https://wa.me/817013277497" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      <a class="btn btn-claro" href="#atendimento">Conheça o atendimento</a>
+    </div>
+  </div>
+  <div class="selo-foto">Foto ilustrativa</div>
+</section>
+
+<!-- NÚMEROS -->
+<div class="numeros">
+  <div class="numeros-card" data-rv>
+    <div class="numero"><span data-count="518">518</span><small>vídeos no YouTube</small></div>
+    <div class="numero"><span data-count="151">151</span><small>episódios de podcast</small></div>
+    <div class="numero"><span data-count="1559">1.559</span><small>publicações no Instagram</small></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-trilha" id="marqueeTrilha">
+    <span>Imigração <b>·</b></span><span>Pertencimento <b>·</b></span><span>Saudade <b>·</b></span><span>Família <b>·</b></span><span>Relacionamentos <b>·</b></span><span>Trabalho <b>·</b></span><span>Infância e adolescência <b>·</b></span><span>Saúde mental <b>·</b></span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="cortina" data-rv-cortina>
+      <img src="assets/caderno.jpg" alt="Mão escrevendo em um caderno, em um momento de escuta e registro">
+      <div class="selo-foto">Foto ilustrativa</div>
+    </div>
+    <div>
+      <div class="kicker2" data-rv>Sobre</div>
+      <h2 data-rv>Um espaço para pensar a vida entre culturas</h2>
+      <p class="texto" data-rv>Sou uma psicóloga brasileira morando no Japão. Meu trabalho é voltado para quem precisou deixar o seu país e reconstruir a vida em outro lugar, com outra língua, outros costumes e uma saudade que nem sempre cabe nas palavras.</p>
+      <p class="texto" data-rv>Compartilho reflexões sobre imigração, relacionamentos, trabalho, família, pertencimento e saúde mental. E recebo cada pessoa no seu tempo, na sua língua: em português ou em espanhol.</p>
+      <p class="texto" data-rv>Pós-graduanda em Psicanálise da Criança e do Adolescente, atendo adultos, crianças e adolescentes.</p>
+      <div class="chips" data-rv>
+        <span class="chip">Português</span>
+        <span class="chip">Español</span>
+        <span class="chip">Presencial em Honjō</span>
+        <span class="chip">Online para todo o Japão</span>
+      </div>
+      <div class="assinatura" data-rv>
+        <span class="nome">Letícia Shin</span>
+        <small>PSICÓLOGA E PSICANALISTA</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITAÇÃO -->
+<section class="citacao">
+  <div class="citacao-card" data-rv>
+    <svg class="fio-scroll" data-fio viewBox="0 0 360 60" aria-hidden="true">
+      <path d="M8 34 C40 8 62 54 88 30 C108 12 122 48 146 30 C166 15 180 44 204 30 C226 17 244 40 268 30 C292 20 322 34 352 28"/>
+    </svg>
+    <blockquote>Quando alguém sustenta o que sentimos sem se assustar, o sentir deixa de ser tão grande.</blockquote>
+    <cite>Letícia Shin</cite>
+  </div>
+</section>
+
+<!-- ATENDIMENTO -->
+<section id="atendimento" style="padding-top:30px">
+  <div class="wrap">
+    <div class="kicker2" data-rv>Atendimento</div>
+    <h2 data-rv>Presencial em Honjō, online para todo o Japão</h2>
+    <p class="texto" data-rv>Você escolhe o formato que cabe na sua vida. O cuidado é o mesmo: uma escuta sem pressa, na sua língua.</p>
+    <div class="atende-grid">
+      <article class="card tilt" data-rv>
+        <div class="foto"><img src="assets/sala.jpg" alt="Sala de atendimento com sofá e plantas"><div class="selo-foto">Foto ilustrativa</div></div>
+        <div class="corpo">
+          <div class="onde">Presencial</div>
+          <h3>Na clínica, em Honjō</h3>
+          <p>Um espaço pensado para acolher, com sofá, mesinha e tempo sem pressa. A clínica completou seu primeiro ano em novembro, recebendo a comunidade latina da região de Saitama e Gunma.</p>
+        </div>
+      </article>
+      <article class="card tilt" data-rv>
+        <div class="foto"><img src="assets/online.jpg" alt="Pessoa em casa, com uma xícara, em uma conversa por vídeo no laptop"><div class="selo-foto">Foto ilustrativa</div></div>
+        <div class="corpo">
+          <div class="onde">Online</div>
+          <h3>De onde você estiver</h3>
+          <p>A conversa acontece por vídeo, da sua casa, no seu canto mais tranquilo. Para quem mora longe de Honjō ou tem a rotina apertada entre turnos, o atendimento chega até você.</p>
+        </div>
+      </article>
+    </div>
+    <div class="passos">
+      <div class="passo" data-rv><b>1</b><h4>Você chama no WhatsApp</h4><p>Uma primeira conversa, sem compromisso, para tirar dúvidas e contar o que você procura.</p></div>
+      <div class="passo" data-rv><b>2</b><h4>A gente se conhece</h4><p>Você conta a sua história no seu ritmo. Às vezes é difícil estar na terapia, porque nem sempre temos coisas bonitas para falar. E tudo bem.</p></div>
+      <div class="passo" data-rv><b>3</b><h4>Seguimos juntos</h4><p>Combinamos o formato e a frequência que fazem sentido para você, presencial ou online.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="para-quem" class="paraquem">
+  <div class="wrap">
+    <div class="kicker2" data-rv>Para quem</div>
+    <h2 data-rv>Para cada fase da vida entre dois países</h2>
+    <div class="pq-grid">
+      <div class="pq" data-rv>
+        <h3>Adultos</h3>
+        <p>A adaptação a outro país, o trabalho, os relacionamentos e as escolhas que a imigração pede, dia após dia. Um lugar para dizer o que não cabe em nenhum outro.</p>
+      </div>
+      <div class="pq" data-rv>
+        <h3>Adolescentes</h3>
+        <p>Trocar de país, de escola e de amigos no meio da adolescência é também viver um luto, inclusive do corpo da infância que ficou para trás. Aqui, isso pode ser dito.</p>
+      </div>
+      <div class="pq" data-rv>
+        <h3>Crianças</h3>
+        <p>Um espaço de escuta também para os pequenos, onde o desenho e a brincadeira viram linguagem. Porque criança também sente a mudança, mesmo sem saber explicar.</p>
+      </div>
+      <div class="pq" data-rv>
+        <h3>Famílias</h3>
+        <p>Quando a família se espalha entre o Brasil e o Japão, os laços pedem cuidado para continuar existindo. O afeto pode atravessar fronteiras, e ele precisa de espaço para isso.</p>
+      </div>
+      <div class="pq pq-foto" data-rv>
+        <img src="assets/desenho.jpg" alt="Criança desenhando com lápis de cor em uma mesa de madeira">
+        <div class="legenda">No consultório, até o desenho tem o que dizer.</div>
+        <div class="selo-foto" style="bottom:auto;top:12px">Foto ilustrativa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEÚDO -->
+<section id="conteudo">
+  <div class="wrap">
+    <div class="kicker2" data-rv>Conteúdo</div>
+    <h2 data-rv>Reflexões para acompanhar você todos os dias</h2>
+    <p class="texto" data-rv>Além do consultório, a Letícia compartilha conteúdo quase diário sobre a vida do imigrante latino no Japão. É por lá que muita gente a conhece primeiro.</p>
+    <div class="cont-grid">
+      <a class="cont" data-rv href="https://www.youtube.com/@terapianojapao" target="_blank" rel="noopener">
+        <div class="plat">YouTube</div>
+        <div class="num">518 <small>vídeos</small></div>
+        <p>Um canal com 1,19 mil inscritos e vídeos numerados sobre imigração, família, infância e a vida real no Japão.</p>
+        <div class="vai">Assistir ao canal →</div>
+      </a>
+      <a class="cont" data-rv href="https://creators.spotify.com/pod/show/letcia-shin3" target="_blank" rel="noopener">
+        <div class="plat">Podcast no Spotify</div>
+        <div class="num">151 <small>episódios</small></div>
+        <p>O Terapia no Japão em áudio, para ouvir no seu tempo: no trajeto, no intervalo, na pausa que a sua mente pede.</p>
+        <div class="vai">Ouvir o podcast →</div>
+      </a>
+      <a class="cont" data-rv href="https://www.instagram.com/terapianojapao" target="_blank" rel="noopener">
+        <div class="plat">Instagram</div>
+        <div class="num">1.559 <small>publicações</small></div>
+        <p>Frases e reflexões no fundo rosa que virou a marca dela, para 706 seguidores que vivem a mesma travessia.</p>
+        <div class="vai">Seguir o perfil →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato">
+  <div class="wrap">
+    <div class="kicker2" data-rv>Contato</div>
+    <h2 data-rv>Vamos conversar?</h2>
+    <p class="texto" data-rv>Se algo do que você viu aqui tocou você, chame no WhatsApp. Sem pressa, sem compromisso. Às vezes, a conversa adiada é justamente a que mais precisa acontecer.</p>
+    <div class="contato-ctas" data-rv>
+      <a class="btn zap magnet pulso" href="https://wa.me/817013277497" target="_blank" rel="noopener" style="font-size:1.05rem;padding:17px 34px">Chamar no WhatsApp</a>
+      <div class="tel">070-1327-7497</div>
+      <div class="redes">
+        <a href="https://www.instagram.com/terapianojapao" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@terapianojapao" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://creators.spotify.com/pod/show/letcia-shin3" target="_blank" rel="noopener">Podcast</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-nome">Letícia Shin</div>
+  <p>Psicóloga e psicanalista · Terapia para a comunidade latina no Japão · Honjō, Saitama</p>
+  <p>Fotos ilustrativas do Unsplash: Annie Spratt, Bermix Studio, Kelly Sikkema e lilartsy.</p>
+  <div class="selo">Site demonstrativo criado pela SatoTech. Esta não é a página oficial.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- abertura ---------- */
+  var ab = document.getElementById('abertura');
+  function fechaAbertura(rapido){
+    if(!ab || ab.dataset.fechada) return;
+    ab.dataset.fechada = '1';
+    try{ localStorage.setItem('leticiaAberturaVista','1'); }catch(e){}
+    ab.classList.add(rapido ? 'saindo' : 'fim');
+    setTimeout(function(){ if(ab.parentNode) ab.parentNode.removeChild(ab); }, rapido ? 480 : 1050);
+  }
+  if(ab){
+    if(reduz || document.documentElement.classList.contains('sem-abertura')){
+      if(ab.parentNode) ab.parentNode.removeChild(ab);
+    } else {
+      setTimeout(function(){ fechaAbertura(false); }, 3750);
+      ['pointerdown','wheel','touchstart','keydown'].forEach(function(ev){
+        window.addEventListener(ev, function(){ fechaAbertura(true); }, {once:true, passive:true});
+      });
+    }
+  }
+
+  /* ---------- progresso ---------- */
+  var prog = document.getElementById('progresso');
+  function atualizaProg(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', atualizaProg, {passive:true});
+  atualizaProg();
+
+  /* ---------- reveal endurecido ---------- */
+  document.documentElement.classList.add('js-rv');
+  var alvos = Array.prototype.slice.call(document.querySelectorAll('[data-rv]'));
+  function revela(el){ el.classList.add('vis'); }
+  if(reduz || !('IntersectionObserver' in window)){
+    alvos.forEach(revela);
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ revela(en.target); io.unobserve(en.target); } });
+    }, {threshold: 0});
+    alvos.forEach(function(el){ io.observe(el); });
+    function varredura(){
+      alvos.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight && r.bottom > 0) revela(el);
+      });
+    }
+    window.addEventListener('load', varredura);
+    setTimeout(varredura, 1800);
+    setTimeout(varredura, 4000);
+    setTimeout(function(){ alvos.forEach(revela); }, 7000);
+  }
+
+  /* ---------- cortinas ---------- */
+  var cortinas = Array.prototype.slice.call(document.querySelectorAll('[data-rv-cortina]'));
+  if(reduz || !('IntersectionObserver' in window)){
+    cortinas.forEach(revela);
+  } else {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ revela(en.target); io2.unobserve(en.target); } });
+    }, {threshold: 0});
+    cortinas.forEach(function(el){ io2.observe(el); });
+    setTimeout(function(){ cortinas.forEach(revela); }, 7000);
+  }
+
+  /* ---------- fio da citação ---------- */
+  var fio = document.querySelector('[data-fio]');
+  if(fio){
+    if(reduz || !('IntersectionObserver' in window)){ fio.classList.add('vis'); }
+    else {
+      var io3 = new IntersectionObserver(function(es){
+        es.forEach(function(en){ if(en.isIntersecting){ fio.classList.add('vis'); io3.disconnect(); } });
+      }, {threshold: 0});
+      io3.observe(fio);
+      setTimeout(function(){ fio.classList.add('vis'); }, 7000);
+    }
+  }
+
+  /* ---------- split do título ---------- */
+  var h1 = document.querySelector('[data-split]');
+  if(h1){
+    var palavras = h1.textContent.trim().split(/\s+/);
+    h1.setAttribute('aria-label', h1.textContent.trim());
+    h1.innerHTML = palavras.map(function(p){ return '<span class="w" aria-hidden="true">' + p + '</span>'; }).join(' ');
+    var ws = h1.querySelectorAll('.w');
+    function mostraTitulo(){ ws.forEach(function(w){ w.classList.add('vis'); }); }
+    if(reduz){ mostraTitulo(); }
+    else {
+      ws.forEach(function(w, i){ w.style.transitionDelay = (i * 70) + 'ms'; });
+      setTimeout(mostraTitulo, 3400);
+      setTimeout(mostraTitulo, 7000);
+      ['pointerdown','wheel','touchstart'].forEach(function(ev){
+        window.addEventListener(ev, function(){ setTimeout(mostraTitulo, 350); }, {once:true, passive:true});
+      });
+    }
+  }
+
+  /* ---------- contadores exatos ---------- */
+  var conts = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  function formata(n){ return n.toLocaleString('pt-BR'); }
+  function conta(el){
+    var alvo = parseInt(el.getAttribute('data-count'), 10);
+    if(reduz){ el.textContent = formata(alvo); return; }
+    var ini = null, dur = 1400;
+    function passo(ts){
+      if(!ini) ini = ts;
+      var p = Math.min((ts - ini) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = formata(Math.round(alvo * e));
+      if(p < 1) requestAnimationFrame(passo); else el.textContent = formata(alvo);
+    }
+    requestAnimationFrame(passo);
+  }
+  if(!('IntersectionObserver' in window)){ conts.forEach(conta); }
+  else {
+    var io4 = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ conta(en.target); io4.unobserve(en.target); } });
+    }, {threshold: 0});
+    conts.forEach(function(el){ io4.observe(el); });
+    setTimeout(function(){
+      conts.forEach(function(el){ el.textContent = formata(parseInt(el.getAttribute('data-count'), 10)); });
+    }, 7000);
+  }
+
+  /* ---------- marquee: duplica a trilha ---------- */
+  var trilha = document.getElementById('marqueeTrilha');
+  if(trilha){ trilha.innerHTML += trilha.innerHTML; }
+
+  /* ---------- tilt suave nos cartões ---------- */
+  if(window.matchMedia('(pointer: fine)').matches && !reduz){
+    document.querySelectorAll('.tilt').forEach(function(card){
+      card.addEventListener('pointermove', function(ev){
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - .5;
+        var y = (ev.clientY - r.top) / r.height - .5;
+        card.style.transform = 'perspective(900px) rotateY(' + (x * 4) + 'deg) rotateX(' + (-y * 4) + 'deg)';
+      });
+      card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+    });
+
+    /* ---------- botão ímã ---------- */
+    document.querySelectorAll('.magnet').forEach(function(btn){
+      btn.addEventListener('pointermove', function(ev){
+        var r = btn.getBoundingClientRect();
+        var x = ev.clientX - (r.left + r.width / 2);
+        var y = ev.clientY - (r.top + r.height / 2);
+        btn.style.transform = 'translate(' + (x * .18) + 'px,' + (y * .28) + 'px)';
+      });
+      btn.addEventListener('pointerleave', function(){ btn.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
