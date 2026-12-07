@@ -103,3 +103,27 @@ A identidade dela virou o centro: um novelo emaranhado mais orgânico se desenha
 ## Canais públicos registrados (sem uso)
 - WhatsApp: 070-1327-7497 (público, no Linktree dela) · Instagram: @terapianojapao · YouTube: @terapianojapao · Podcast: Terapia no Japão (Spotify) · Linktree: linktr.ee/terapianojapao
 - Site próprio: NÃO tem (só o Linktree). A construção foi liberada por isso.
+
+## Rodada da abertura cinematográfica v2 (08/12/2026, reforço pedido pelo Minoru)
+
+### Estado de partida (item protegido)
+- Versão publicada antes da rodada: SHA-256 `06e1110c13ab7890807a8a5ffe3db43a90d09fe3884b10fd031c6e7422af07fb` (40.088 bytes), conferido por curl na URL pública em 08/12/2026.
+- Protegidos conferidos na regressão: fotos reais dela (retrato-1, retrato-2, consultorio, leticia-redonda, og), Sobre com a formação real (ENLACE, Academia Freudiana, IPD, supervisão, arteterapia 2018), rodapé sem menção a banco de imagens, frases literais dela, números 518/151/1.559, links reais (YouTube, Spotify, Instagram), CTA wa.me/817013277497. Diff de fatos = zero (diff completo contra a versão de partida revisado linha a linha: só mudaram o CSS/HTML da abertura, a rede externa e 3 âncoras do script principal).
+- Execução pela ROTA SEGURA autorizada pelo Minoru em 08/12/2026: cópia em /tmp, publicação via API do GitHub (a pasta da amostra está em check de risco de execução, igual aos casos Adriana/efeitos/Val).
+
+### O que muda nesta rodada (só a abertura)
+- Cena refeita na paleta dela: vinho rosado profundo de entardecer (#5a2c3e → #42202f → #2b121e), brilho rosado no centro e sombra inferior no tom do véu do hero (rgba(46,24,33,.55)) pra cortina subir sem corte seco de cor.
+- Halo respirando no ciclo de 3,4s (padrão Peso do Silêncio).
+- O fio vira protagonista de verdade: o novelo agora tem 4 laços orgânicos que se desenham em sequência (0,1–1,1s); o novelo relaxa (escala .93, giro −2°, opacidade .30, blur .6px) enquanto a linha calma sai dele (1,1–1,95s) e desenha o rostinho traço a traço: cabeça (1,9s), olhos (2,4s), sorriso (2,58s) e as perninhas dos bonequinhos dela (2,8s).
+- Nome emerge do borrão com mais presença (blur 16px → nítido, 2,15–3,1s).
+- Fecho da abertura com a frase literal dela de 30/09/2026: "Às vezes, para pertencer a um lugar novo, é preciso poder sentir falta do antigo." (a mesma do hero; na abertura ela entra como fecho antes da cortina, por ordem expressa do Minoru). A frase curta "Meu trabalho é cuidar de você." segue na página (title e meta description).
+- Cortina sobe aos 4,05s (antes: 4,9s) e o título do hero entra no ritmo da cortina (+450ms), não mais em relógio fixo.
+- Rede de segurança reforçada em 3 camadas: auto-ocultação CSS aos 6s; script externo independente que remove a abertura aos 6,5s se o script principal falhar; remoções e redes internas do script principal mantidas. Sem JS, a página abre completa e legível; visita repetida não mostra a abertura; prefers-reduced-motion = sem abertura; pular por toque/clique/rolagem/tecla mantido.
+
+### Validação (sobre os bytes finais, cópia local idêntica à publicada)
+- SHA-256 do novo index.html: `6d58dd4434fb800a88a8b2b4d9e2fedd5d6a228a4bc705e8cebbe567d8f0c136` (42.004 bytes). Conferência do servido por curl após o Pages reconstruir: registrada abaixo nesta mesma seção.
+- Salto = 0 presos em 1280/390/360 (Playwright/Chromium local sobre os bytes finais): nenhum elemento [data-rv]/[data-fio] sem a classe vis nem com opacidade < 0,99 após rolar a página inteira; palavras do título todas visíveis; abertura fora do DOM ao fim da sequência; overflow horizontal 0 nas três larguras; contadores exatos 518, 151, 1.559.
+- Pente fino 390/360 com capturas OLHADAS: 5 estágios da abertura em 390 (novelo, linha, rostinho, frase, cortina pro hero) e página inteira em 390/360/1280 conferidas por trechos; rodapé limpo confirmado na captura (sem menção a banco de imagens); selo "Foto ilustrativa" só nos cartões Online e Para quem.
+- Grep de travessão "—" = 0 no arquivo final e nos bytes servidos.
+- Prova em movimento: `auditoria/abertura-prova.mp4` (6,2s, 390×844, screencast do Chromium via Playwright sobre os bytes finais) mostrando novelo → linha → rostinho → nome emergindo → frase → cortina → hero; frames do vídeo conferidos. As 5 capturas de estágio estão em `auditoria/abertura-v2-e1..e5-*.png`.
+- NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador; a fonte do Google Fonts também não carrega neste ambiente, então as capturas locais usam a fonte serifada de reserva — no ar, a Fraunces carrega normalmente). A prova no ar é a identidade de SHA-256 entre os bytes servidos via curl e a cópia local validada, mesmo padrão das amostras anteriores.
