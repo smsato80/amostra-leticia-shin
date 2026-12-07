@@ -57,6 +57,49 @@ Imagens otimizadas para largura máxima de 1600px, qualidade 82. assets/og.jpg �
 - Grep de travessão "—" no HTML final e nos bytes servidos: 0 ocorrências.
 - Erro de console único no ambiente local: Google Fonts bloqueado pelo túnel desta VM (ERR_TUNNEL_CONNECTION_FAILED), limitação conhecida do ambiente; com internet normal as fontes Fraunces e Nunito Sans carregam. NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador); a prova no ar é a identidade de SHA-256 entre os bytes servidos via curl e a cópia local validada nas capturas, mesmo padrão das amostras anteriores.
 
+## Rodada de revisão completa (08/12/2026, ordem do Minoru)
+
+Pedido dele, literal: "Retira aquelas menções a banco de imagens do rodapé. Alfred, eu sei que você consegue entregar mais, revisa tudo isso pra mim. Me entregue o teu melhor pra Letícia." E, em seguida: "Use as fotos reais dela e pegue tudo que tem público do perfil dela", com 3 prints novos (destaque "Sobre mim" 1 e 2, de 30 de outubro, e o post do consultório, de 30/11/2026).
+
+**Item protegido de partida:** a versão publicada até então, HTML SHA-256 6cf3ec109330a2b35f8d8abd4e16f3dc8541cb3621e6982b69d0c8d0af2e478a (conferido por curl antes de alterar). Conteúdo factual protegido: frases literais dela, números 518/151/1.559, links reais e CTA wa.me/817013277497. Diff de texto final conferido linha a linha: saíram só a linha de créditos do rodapé, a frase genérica do Contato e os trechos reescritos com os fatos novos dela; entraram as legendas das fotos reais e o bloco Percurso e formação. Nenhum fato protegido foi alterado.
+
+### Rodapé (o que ele nomeou), item a item
+- REMOVIDO: a linha "Fotos ilustrativas do Unsplash: Annie Spratt, Bermix Studio, Kelly Sikkema e lilartsy." Era a única menção a banco de imagens no rodapé. Grep final por "unsplash|pexels" no HTML: zero ocorrências.
+- FICOU: o nome dela, a linha "Psicóloga e psicanalista · Terapia para a comunidade latina no Japão · Honjō, Saitama" e o selo de demonstração da SatoTech.
+- Selos "Foto ilustrativa" junto das imagens: MANTIDOS onde a foto é ilustrativa (cartão Online e foto do Para quem), no mesmo pill discreto. Nos lugares onde entrou foto real dela, o selo de ilustrativa saiu e virou legenda factual ("Letícia em sua sala, em Honjō" e "A sala de atendimento dela, em Honjō"); o hero, agora com a foto real dela, ficou sem selo.
+
+### Fotos reais dela (identidade confirmada)
+- Avatar do canal do YouTube @terapianojapao (yt3.googleusercontent.com, 900×900): é a foto dela no estúdio, com o microfone rosa, o sapinho verde, a caneca "Terapia no Japão" e a estante com Freud, Klein e Winnicott. Identidade confirmada por comparação com os prints do Minoru (perfil do Instagram, Linktree e banner do YouTube mostram a mesma foto e a mesma pessoa). Dela derivam assets/leticia-redonda.jpg (retrato redondo do Contato) e o novo assets/og.jpg (1200×630). A faixa "Listen now on Spotify" do rodapé do avatar foi cortada fora.
+- assets/retrato-1.jpg (hero): recorte da foto do destaque "Sobre mim" 1, enviada pelo Minoru (ela de blusa rosa clara e óculos, sentada, sala clara com shoji). Interface do Instagram removida no recorte; identidade conferida contra o avatar e os prints anteriores: mesma pessoa.
+- assets/retrato-2.jpg (Sobre): recorte da foto do destaque "Sobre mim" 2 (ela à mesa da clínica, caderno com caneta rosa ao lado, shoji atrás). Idem.
+- assets/consultorio.jpg (cartão Presencial): recorte do post dela de 30/11/2026 com a sala real de atendimento (tatami, mesa baixa de madeira, duas cadeiras, shoji). Os selos de interface do Instagram ("1/10" e o ícone de mudo) foram removidos pelo recorte lateral; a caixa "Novembro, 2026." faz parte da foto como ela publicou.
+- Ilustrativas que SAÍRAM: sala.jpg (hero e cartão Presencial) e caderno.jpg (Sobre), removidas do repo. Ficaram, marcadas: online.jpg (cartão Online) e desenho.jpg (Para quem), sem equivalente real público.
+
+### Fatos novos (fonte: destaque "Sobre mim" dela, 30 de outubro, prints do Minoru)
+Entraram no Sobre e no novo bloco "Percurso e formação", nas palavras dela: graduada no Brasil em 2016; no Japão, dedica-se à clínica da imigração, trabalhando como kaunsera, com atendimentos à comunidade latina há dois anos; pós-graduação em Psicanálise da Criança e do Adolescente no ENLACE; membro da Academia Freudiana (prof. Saulo Durso Ferreira); estudos no Instituto de Psicoterapia Psicodinâmica (IPD); supervisão dos casos difíceis/graves; arteterapia com mandalas desde 2018, que ela pretende retomar no Japão, com a citação literal dela sobre pintar e sublimação. O texto do cartão Presencial foi ajustado à foto real (sala de tatami, mesa baixa).
+
+### Abertura refeita
+A identidade dela virou o centro: um novelo emaranhado mais orgânico se desenha devagar (1,7s) à esquerda; ele amolece e fica fantasma (opacidade 0,3, não some: vira memória); do novelo sai a linha calma, que atravessa a cena e termina desenhando o rostinho sorrindo traço a traço (cabeça, olhos, sorriso); halo rosa respirando atrás (ciclo de 3,6s); o nome emerge maior (até 4,1rem), com blur, escala e letter-spacing se assentando; a frase dela fecha a cena. Cortina sobe aos 4,9s; rede CSS sem JS aos 6,2s. Mantidos: dispensa por toque/clique/rolagem/tecla, visita repetida sem abertura, reduced-motion desligando tudo.
+
+### Visual e microdetalhes
+- Hero mobile (até 640px) virou faixa: a foto dela inteira no topo (rosto visível, sem texto por cima) e a frase dela abaixo, sobre o vinho profundo. Motivo: no formato cheio, o recorte ampliado jogava o título sobre o rosto dela (visto na captura rev-hero-390 da primeira passada desta revisão e corrigido). No desktop, a foto segue de fundo com ela à direita e o texto à esquerda.
+- Parallax leve na foto do hero (desktop, via rAF, desligado em reduced-motion e no mobile).
+- scroll-margin-top nas seções ancoradas (o cabeçalho fixo não cobre mais os títulos ao navegar pelo menu); foco visível por teclado; sombra suave ao passar o mouse nos cartões de passos e do Para quem.
+- Segundo fio desenhado na seção Contato (variante clara), acima do retrato redondo dela.
+- Frase do Contato simplificada (saiu o aforismo genérico; ficou "Sem pressa, sem compromisso, no seu tempo.").
+
+### SEO e meta
+- Favicon novo: SVG embutido com o rostinho sorrindo dela em rosa (antes era um data:, vazio).
+- Acrescidos og:locale pt_BR e o bloco Twitter Card (title, description, image). Title, description, OG e lang pt-BR conferidos e mantidos; og:image agora é a foto real dela.
+
+### Validação da revisão (sobre os bytes finais)
+- SHA-256 do servido (curl, após o Pages reconstruir) = local validado: 06e1110c13ab7890807a8a5ffe3db43a90d09fe3884b10fd031c6e7422af07fb (commit b7ef65a).
+- Teste do salto + rede final: 0 elementos presos em 1280, 390 e 360; os dois fios com a classe vis; contadores exatos 518, 151, 1.559; overflow horizontal 0 nas três larguras; cabeçalho opaco rgba(255,250,248,0.97).
+- Abertura nova capturada em 3 momentos em 390 (novelo, linha com o nome emergindo, cena final com o rostinho) e OLHADA; página inteira em 1280/390/360 e trechos (hero, sobre, atendimento, contato) em 390 e 1280 OLHADOS um a um: pasta auditoria/ com prefixo rev-.
+- Render sem JS (390): abertura some pela rede CSS e a página fica legível.
+- Grep de travessão "—": 0 no HTML final e 0 nos bytes servidos. Assets novos respondendo 200 na URL pública.
+- NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador); a prova no ar é a identidade de SHA-256 entre os bytes servidos via curl e a cópia local validada nas capturas, mesmo padrão das amostras anteriores.
+
 ## Canais públicos registrados (sem uso)
 - WhatsApp: 070-1327-7497 (público, no Linktree dela) · Instagram: @terapianojapao · YouTube: @terapianojapao · Podcast: Terapia no Japão (Spotify) · Linktree: linktr.ee/terapianojapao
 - Site próprio: NÃO tem (só o Linktree). A construção foi liberada por isso.
