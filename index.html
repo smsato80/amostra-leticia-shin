@@ -65,7 +65,7 @@ nav a:hover{color:var(--rose-deep)}
 }
 
 /* ---------- abertura cinematográfica v2 ---------- */
-.abertura{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 120% at 50% 30%,#5a2c3e 0%,#42202f 52%,#2b121e 100%);display:flex;align-items:center;justify-content:center;animation:aberturaSome .8s ease 4.5s forwards;overflow:hidden}
+.abertura{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 120% at 50% 30%,#5a2c3e 0%,#42202f 52%,#2b121e 100%);display:flex;align-items:center;justify-content:center;animation:aberturaSome .8s ease 5.5s forwards;overflow:hidden}
 .abertura::before{content:"";position:absolute;inset:0;background:radial-gradient(62% 46% at 50% 40%,rgba(240,196,207,.14),transparent 70%);pointer-events:none}
 .abertura::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(46,24,33,.55) 100%);pointer-events:none}
 .sem-abertura .abertura{display:none}
@@ -90,7 +90,7 @@ nav a:hover{color:var(--rose-deep)}
 .ab-fio .rosto .sorriso{stroke-width:2.6;animation:desenha .14s ease 1.84s forwards}
 .ab-fio .rosto .perna{stroke-width:2.2;animation:desenha .1s ease 1.90s forwards}
 @keyframes desenha{to{stroke-dashoffset:0}}
-.ab-nome{font-family:'Fraunces',serif;font-size:clamp(2.7rem,8vw,4.2rem);font-weight:600;color:var(--cream);letter-spacing:.06em;filter:blur(16px);opacity:0;transform:scale(.965);animation:emerge .7s cubic-bezier(.3,.6,.3,1) 1.6s forwards}
+.ab-nome{font-family:'Fraunces',serif;font-size:clamp(3.2rem,10vw,5.2rem);font-weight:700;color:var(--cream);letter-spacing:.06em;filter:blur(16px);opacity:0;transform:scale(.965);animation:emerge .7s cubic-bezier(.3,.6,.3,1) 1.6s forwards}
 .ab-sub{font-size:.74rem;font-weight:800;letter-spacing:.34em;color:var(--rose-soft);text-transform:uppercase;margin-top:12px;opacity:0;animation:emergeSimples .5s ease 2s forwards}
 .ab-linha{width:64px;height:2px;background:var(--rose-soft);margin:22px auto 0;border-radius:2px;transform:scaleX(0);animation:linhaCresce .5s ease 2.1s forwards}
 .ab-frase{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.08rem,3.4vw,1.38rem);line-height:1.5;color:#f3d9de;max-width:34ch;margin:20px auto 0;opacity:0;animation:emergeSimples .6s ease 2.1s forwards}
@@ -309,13 +309,13 @@ footer p{margin-top:8px}
 </div>
 <script>
 /* rede de segurança externa da abertura: se o script principal não rodar,
-   a abertura sai sozinha aos 5s e a página nunca fica travada */
+   a abertura sai sozinha aos 6s e a página nunca fica travada */
 setTimeout(function(){
   if(!window.__aberturaViva){
     var a = document.getElementById('abertura');
     if(a && a.parentNode) a.parentNode.removeChild(a);
   }
-}, 5000);
+}, 6000);
 </script>
 
 <header>
@@ -590,7 +590,7 @@ setTimeout(function(){
     if(reduz || document.documentElement.classList.contains('sem-abertura')){
       if(ab.parentNode) ab.parentNode.removeChild(ab);
     } else {
-      setTimeout(function(){ fechaAbertura(false); }, 2850);
+      setTimeout(function(){ fechaAbertura(false); }, 3900);
       ['pointerdown','wheel','touchstart','keydown'].forEach(function(ev){
         window.addEventListener(ev, function(){ fechaAbertura(true); }, {once:true, passive:true});
       });
@@ -688,7 +688,7 @@ setTimeout(function(){
       ws.forEach(function(w, i){ w.style.transitionDelay = (i * 70) + 'ms'; });
       var semAbertura = document.documentElement.classList.contains('sem-abertura');
       window.__mostraTitulo = mostraTitulo;
-      setTimeout(mostraTitulo, semAbertura ? 250 : 3150);
+      setTimeout(mostraTitulo, semAbertura ? 250 : 4200);
       setTimeout(mostraTitulo, 5000);
       ['pointerdown','wheel','touchstart'].forEach(function(ev){
         window.addEventListener(ev, function(){ setTimeout(mostraTitulo, 350); }, {once:true, passive:true});
