@@ -185,3 +185,24 @@ A identidade dela virou o centro: um novelo emaranhado mais orgânico se desenha
 - Regressão dos protegidos nos bytes servidos: abertura de 3s com o fecho curto, fotos reais dela, formação completa (ENLACE, Academia Freudiana, IPD, supervisão, arteterapia), rodapé sem menção a banco de imagens, CTA wa.me/817013277497, links reais.
 - Capturas OLHADAS uma a uma: `auditoria/xav-abertura-pular-390.png`, `xav-hero-390.png`, `xav-hero-360.png`, `xav-hero-1280.png`, `xav-sobre-390.png`, `xav-sobre-1280.png`, `xav-vivencia-390.png`, `xav-episodios-390.png`, `xav-episodios-1280.png`, `xav-pagina-390.png`.
 - NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador e o Google Fonts não carrega neste ambiente; as capturas locais usam a fonte serifada de reserva, no ar a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
+
+## Correção do enquadramento do hero (08/12/2026, Minoru apontou com print: "Você cortou o rosto dela")
+
+### Estado de partida (item protegido)
+- Versão publicada antes da correção: SHA-256 `0d9c735be0a253a9b76197315ddf29f4775ab8fd42043a29f67bba11ff317071` (rodada do Xavier). Execução pela ROTA SEGURA autorizada: cópia em /tmp, publicação via API do GitHub (commit do index: 45e31200).
+
+### Diagnóstico (medido nas capturas, com o ken burns congelado no zoom máximo)
+- Causa 1: o ken burns antigo (scale 1→1,13 em volta do centro da foto) empurrava o rosto dela pra fora da faixa com o tempo: no zoom máximo, a testa encostava no topo e o lado do rosto na borda direita (390/360/1280).
+- Causa 2 (a maior no celular): a faixa da foto começa no topo da página, ATRÁS do cabeçalho fixo (~87px no 390, ~81px no 360); o topo da cabeça dela (7,5% da foto) e a testa ficavam escondidos atrás do cabeçalho.
+- O arquivo da foto (assets/retrato-1.jpg) NÃO mudou; a correção é só de exibição.
+
+### O que mudou (só o enquadramento da foto do hero; diff de texto = zero, conferido)
+- Desktop: object-position 64% 28% → 60% 10%; origem do zoom no rosto (transform-origin 60% 12%); ken burns 1,13 → 1,06; scale do contêiner da foto e da string do parallax 1,08 → 1,04.
+- Mobile (≤640px): object-position 50% 30% → 66% 25%; ken burns próprio e suave (kenburns-mob, 1→1,05) com origem no rosto (66% 18%); foto descida 62px (translateY no transform e nos keyframes) pra cabeça inteira sair de trás do cabeçalho; faixa com overflow hidden (sem a faixa clara vazando sob o título).
+
+### Validação (sobre os bytes finais)
+- SHA-256 do servido = local validado: `ec1da228c9acc5268f3a913841d3584441308553292e002f78f35069d139b69e` (45.968 bytes), conferido por curl após o Pages reconstruir.
+- Rosto INTEIRO com respiro conferido OLHANDO as capturas no zoom máximo da animação (390, 360 e 1280): topo da cabeça visível com fundo acima do cabelo, testa completa, os dois lados do rosto dentro do quadro. Capturas: `auditoria/hero-rosto-inteiro-390.png`, `hero-rosto-inteiro-360.png`, `hero-rosto-inteiro-1280.png`.
+- Botão "Consultar horários" segue visível sem rolar no celular (medido nos bytes finais: base a 696 de 844px em 390 e a 679 de 740px em 360, igual à versão protegida).
+- Salto = 0 presos (rolagem lenta completa em 390; nas demais larguras a lógica de reveal não foi tocada e o comportamento é idêntico ao da versão protegida); overflow horizontal 0; grep de travessão "—" = 0 no arquivo final e nos bytes servidos; texto visível idêntico ao da versão protegida.
+- NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador e o Google Fonts não carrega neste ambiente; as capturas locais usam a fonte serifada de reserva, no ar a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
