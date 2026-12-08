@@ -222,3 +222,23 @@ A identidade dela virou o centro: um novelo emaranhado mais orgânico se desenha
 - Salto = 0 presos (rolagem lenta completa em 390) e overflow horizontal 0; botão visível em 390 e 360, conferido nas capturas `auditoria/rodape-botao-390.png` e `auditoria/rodape-botao-360.png`, OLHADAS uma a uma.
 - SHA-256 do servido = local validado: `375292edccc4eb2c6dbe36f8459c1524576fb5a757f64173a2b9f0529190dfad`, conferido por curl depois que o Pages reconstruiu (o build ficou cerca de 10 min em "building" desta vez; status final "built", sem erro). Comparação byte a byte (cmp) entre o servido e o local validado: idênticos. Grep de travessão = 0 no arquivo final e nos bytes servidos.
 - NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador e o Google Fonts não carrega neste ambiente; as capturas locais usam a fonte serifada de reserva, no ar a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
+
+## Ajuste fino da abertura: +1s de leitura e nome maior (08/12/2026, Minoru viu no celular dele)
+
+### Estado de partida (item protegido)
+- Versão publicada antes do ajuste: SHA-256 `375292edccc4eb2c6dbe36f8459c1524576fb5a757f64173a2b9f0529190dfad` (com o botão "Rever abertura" no rodapé). Execução pela ROTA SEGURA autorizada: cópia em /tmp, publicação via API do GitHub (commits do index: 377a76b6; do vídeo: 3377f68b).
+- Reclamação dele, literal: os 3s ficaram rápidos demais porque a animação gira muito e, quando desce pro texto, sobra pouco tempo de leitura; e o nome dela podia ter mais destaque.
+
+### O que mudou (só a abertura; diff de 6 linhas, conferido)
+1. **Tempo de leitura (+~1s no trecho final):** a animação (novelo 0–0,8s → linha → rostinho até 2,0s; nome emerge 1,6–2,3s; frase completa aos 2,7s) manteve o ritmo. Quem ganhou tempo foi a permanência do nome+frase antes da cortina: o `fechaAbertura` foi de 2.850ms pra 3.900ms (cortina sobe aos 3,9s nominais) e o fallback do título do hero de 3.150ms pra 4.200ms (cortina + 300ms, como antes). Redes na mesma proporção: auto-ocultação CSS de 4,5s pra 5,5s e script externo de segurança de 5s pra 6s (comentário atualizado junto).
+2. **Nome com mais destaque:** `.ab-nome` de `clamp(2.7rem, 8vw, 4.2rem)`/peso 600 pra `clamp(3.2rem, 10vw, 5.2rem)`/peso 700. Medido no Chromium em 390px: 51,2px e peso 700 (era 43,2px/600). Paleta, posição e o restante da cena intactos.
+- Diff restrito a essas 6 linhas; nenhum fato, texto, foto ou o botão "Rever abertura" mudou (diff contra a versão protegida conferido linha a linha).
+
+### Validação (bytes finais + URL pública)
+- SHA-256 do servido = local validado: `8be96258e433dd6ca9ce7088a4fae99962e48a4bf274170a657b1f692cab0143` (47.114 bytes), conferido por curl após o Pages reconstruir; vídeo servido byte a byte idêntico ao local (cmp).
+- Tempos medidos no DOM (Chromium local; o ambiente headless atrasa o relógio de parede, valem os intervalos): permanência da frase completa antes da cortina de ~0,15s (versão de 3s) pra ~0,95–1,0s; nome completo de ~0,55s pra ~1,4–1,5s. No relógio nominal da abertura: frase completa aos 2,7s e cortina aos 3,9s = 1,2s de leitura.
+- Botão "Rever abertura" TESTADO de verdade: clique reproduziu a abertura do início com o tempo novo (medição do replay na mesma escala), terminou no hero e a flag foi remarcada; 2ª visita segue sem abertura.
+- Salto = 0 presos em 390 e 1280 (rolagem lenta de ponta a ponta com assentamento antes da checagem final); overflow horizontal 0; grep de travessão "—" = 0 no arquivo final e nos bytes servidos; regressão dos protegidos nos bytes servidos: CTA wa.me/817013277497 (3×), contadores 518/151/1.559, botão Rever presente, fotos e textos idênticos.
+- Capturas OLHADAS: `auditoria/ajuste-nome-destaque-390.png` (cena de fecho com o nome grande) e `auditoria/ajuste-fecho-hero-390.png` (hero após a cortina, rosto inteiro).
+- PROVA EM MOVIMENTO nova: `auditoria/abertura-prova.mp4` substituído (4,9s, 390×844, 99.073 bytes; frames conferidos um a um: novelo → linha → rostinho → nome em destaque → frase em leitura por ~1s → cortina → hero).
+- NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador e o Google Fonts não carrega neste ambiente; as capturas locais usam a fonte serifada de reserva, no ar a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
