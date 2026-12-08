@@ -155,3 +155,33 @@ A identidade dela virou o centro: um novelo emaranhado mais orgânico se desenha
 - Regressão dos protegidos nos bytes servidos: travessão "—" = 0; unsplash/pexels = 0; CTA wa.me/817013277497 presente 3×; formação (ENLACE, Academia Freudiana, IPD, kaunsera) presente; fotos reais dela no hero (confirmadas nas capturas da gravação).
 - Prova em movimento NOVA: `auditoria/abertura-prova.mp4` (4,6s, 390×844, screencast do Chromium via Playwright sobre os bytes finais, substituindo a anterior de 6,2s): cena → novelo → linha e rostinho → nome → fecho curto legível → cortina (~3s) → hero. Frames do vídeo conferidos um a um.
 - NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador; Google Fonts não carrega neste ambiente e as capturas locais usam a fonte serifada de reserva — no ar, a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
+
+## Rodada do Xavier (08/12/2026, revisão do auditor do Minoru aplicada)
+
+### Estado de partida (item protegido)
+- Versão publicada antes da rodada: SHA-256 `b568bccb0b8a5901aa8b8a26e3c918129c2d18c3657240c62bd8cbb4b1deac8c` (abertura de 3s com fecho curto, fotos reais dela, Sobre com a formação real, rodapé limpo).
+- Execução pela ROTA SEGURA (autorizada pelo Minoru em 08/12/2026 às 08:38): cópia em /tmp, publicação via API do GitHub. Diff de texto contra a partida conferido linha a linha: só os itens desta rodada; nenhum fato alterado nem inventado.
+
+### O que mudou
+1. **Abertura:** tempos de 3s intactos; entrou o botão "Pular" VISÍVEL e discreto (canto inferior direito da cena, surge aos 1,1s, some junto com a abertura). O clique nele fecha pela via rápida; toque, rolagem e tecla seguem valendo.
+2. **Topo direto (hero refeito):**
+   - Título principal: "Terapia no Japão"; o nome dela (Letícia Shin) logo abaixo, como assinatura.
+   - Botão primário: "Consultar horários" → wa.me/817013277497 (é o WhatsApp público dela; NÃO existe agenda pública dela e o botão não promete agendamento online).
+   - A frase poética longa ("Às vezes, para pertencer a um lugar novo, é preciso poder sentir falta do antigo.") saiu do hero e virou citação dela na seção Sobre.
+   - Selo discreto "Proposta de site" no cabeçalho, ao lado da logo (pequeno, em pílula). O selo de demonstração da SatoTech no rodapé continua como estava.
+   - Celular: hero mais compacto (foto em 42svh, respiros menores) com o botão visível SEM rolar; menu compacto no cabeçalho em duas linhas (logo + selo; âncoras Sobre, Atendimento, Para quem, Contato; o link Conteúdo aparece só no desktop).
+3. **Diferencial dela (a vivência no centro):**
+   - Bloco de vivência no Sobre, em primeira pessoa, SOMENTE com fatos confirmados das fontes públicas dela: trabalhou em fábricas no Japão (descrição oficial do podcast dela), choque cultural, saudade e recomeço em outra língua (descrição do episódio 92, palavras dela), três anos de imigração completados em 2026 (episódio 92).
+   - Dois episódios REAIS do podcast "Terapia no Japão", verificados no feed RSS oficial dela (anchor.fm/s/1171fceb8, 151 itens) e com as páginas respondendo HTTP 200:
+     - Episódio 92, "Completei 3 anos de imigração em solo japonês" (6 min, 22/09/2026): https://podcasters.spotify.com/pod/show/letcia-shin3/episodes/92---COMPLETEI-3-ANOS-DE-IMIGRAO-EM-SOLO-JAPONS-e3p8bmk
+     - Episódio 111, "Família no Brasil: imigrar também é sobre quem ficou" (12 min, 28/09/2026): https://podcasters.spotify.com/pod/show/letcia-shin3/episodes/111---FAMLIA-NO-BRASIL---IMIGRAR-TAMBM--SOBRE-QUEM-FICOU-e3pgemc
+   - A faixa de contadores perdeu o destaque: virou uma linha discreta (518 vídeos · 151 episódios · 1.559 publicações, os mesmos números).
+
+### Validação (sobre os bytes finais, URL pública)
+- SHA-256 do servido = local validado: `0d9c735be0a253a9b76197315ddf29f4775ab8fd42043a29f67bba11ff317071` (45.738 bytes; commit do index: 82e80e5a), conferido por curl após o Pages reconstruir.
+- Salto = 0 presos em 1280/390/360 (Playwright/Chromium local sobre os bytes finais); overflow horizontal 0 nas três larguras; grep de travessão "—" = 0 no arquivo final e nos bytes servidos.
+- Botão sem rolar PROVADO por medição e captura: base do "Consultar horários" a 696 de 844px em 390 e a 679 de 740px em 360, na primeira tela.
+- "Pular" provado: visível na captura da abertura em 390 (canto inferior direito) e o clique testado fechou a abertura pela via rápida (removida do DOM 700ms após o clique).
+- Regressão dos protegidos nos bytes servidos: abertura de 3s com o fecho curto, fotos reais dela, formação completa (ENLACE, Academia Freudiana, IPD, supervisão, arteterapia), rodapé sem menção a banco de imagens, CTA wa.me/817013277497, links reais.
+- Capturas OLHADAS uma a uma: `auditoria/xav-abertura-pular-390.png`, `xav-hero-390.png`, `xav-hero-360.png`, `xav-hero-1280.png`, `xav-sobre-390.png`, `xav-sobre-1280.png`, `xav-vivencia-390.png`, `xav-episodios-390.png`, `xav-episodios-1280.png`, `xav-pagina-390.png`.
+- NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador e o Google Fonts não carrega neste ambiente; as capturas locais usam a fonte serifada de reserva, no ar a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
