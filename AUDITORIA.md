@@ -206,3 +206,19 @@ A identidade dela virou o centro: um novelo emaranhado mais orgânico se desenha
 - Botão "Consultar horários" segue visível sem rolar no celular (medido nos bytes finais: base a 696 de 844px em 390 e a 679 de 740px em 360, igual à versão protegida).
 - Salto = 0 presos (rolagem lenta completa em 390; nas demais larguras a lógica de reveal não foi tocada e o comportamento é idêntico ao da versão protegida); overflow horizontal 0; grep de travessão "—" = 0 no arquivo final e nos bytes servidos; texto visível idêntico ao da versão protegida.
 - NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador e o Google Fonts não carrega neste ambiente; as capturas locais usam a fonte serifada de reserva, no ar a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
+
+## Botão "Rever abertura" no rodapé (08/12/2026, pedido do Minoru)
+
+### Estado de partida (item protegido)
+- Versão publicada antes do ajuste: SHA-256 `ec1da228c9acc5268f3a913841d3584441308553292e002f78f35069d139b69e` (correção do enquadramento do hero). Execução pela ROTA SEGURA autorizada: cópia em /tmp, publicação via API do GitHub (commit do index: 521500cf).
+
+### O que mudou (só o botão + a lógica de replay; diff conferido linha a linha)
+- O rodapé ganhou o botão pill discreto "↺ Rever abertura", abaixo do selo da SatoTech, no padrão visual do rodapé (contorno rosé, fundo transparente, hover suave). Recurso PROVISÓRIO, só da amostra, pra apresentação: não entra no site oficial dela.
+- Clique: se o sistema pede movimento reduzido (prefers-reduced-motion), não força animação nenhuma, só rola ao topo. Senão, limpa a marca de visita (localStorage `leticiaAberturaVista`), desliga a restauração de rolagem, volta ao topo e recarrega a página: a abertura roda de novo desde o início, com o mesmo comportamento da primeira visita (3s, botão Pular, redes de segurança). Ao fechar, a marca é gravada de novo e a visita seguinte volta a não ter abertura automática.
+- Diff restrito a: 2 regras de CSS (.rever-abertura), o botão no HTML do rodapé e um script pequeno e independente logo depois do rodapé. Nenhum fato, texto ou foto do resto da página mudou.
+
+### Validação (teste funcional real + bytes finais)
+- Teste de verdade no Chromium (Playwright) sobre os bytes finais, antes de publicar: 1ª visita com abertura que sai sozinha e marca a flag; 2ª visita sem abertura; clique no "Rever abertura" e a abertura rodando de novo (captura no meio da sequência, com o Pular visível), rolagem de volta ao topo (scrollY 0), abertura terminando no hero e flag remarcada; com reduced-motion emulado, o clique não recarrega nem abre abertura, só volta ao topo.
+- Salto = 0 presos (rolagem lenta completa em 390) e overflow horizontal 0; botão visível em 390 e 360, conferido nas capturas `auditoria/rodape-botao-390.png` e `auditoria/rodape-botao-360.png`, OLHADAS uma a uma.
+- SHA-256 do servido = local validado: `375292edccc4eb2c6dbe36f8459c1524576fb5a757f64173a2b9f0529190dfad`, conferido por curl depois que o Pages reconstruiu (o build ficou cerca de 10 min em "building" desta vez; status final "built", sem erro). Comparação byte a byte (cmp) entre o servido e o local validado: idênticos. Grep de travessão = 0 no arquivo final e nos bytes servidos.
+- NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador e o Google Fonts não carrega neste ambiente; as capturas locais usam a fonte serifada de reserva, no ar a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
