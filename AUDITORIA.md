@@ -127,3 +127,31 @@ A identidade dela virou o centro: um novelo emaranhado mais orgânico se desenha
 - Grep de travessão "—" = 0 no arquivo final e nos bytes servidos.
 - Prova em movimento: `auditoria/abertura-prova.mp4` (6,2s, 390×844, screencast do Chromium via Playwright sobre os bytes finais) mostrando novelo → linha → rostinho → nome emergindo → frase → cortina → hero; frames do vídeo conferidos. As 5 capturas de estágio estão em `auditoria/abertura-v2-e1..e5-*.png`.
 - NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador; a fonte do Google Fonts também não carrega neste ambiente, então as capturas locais usam a fonte serifada de reserva — no ar, a Fraunces carrega normalmente). A prova no ar é a identidade de SHA-256 entre os bytes servidos via curl e a cópia local validada, mesmo padrão das amostras anteriores.
+
+## Rodada de compressão da abertura pra ~3s (08/12/2026, pedido do Minoru: "Reduz os 6seg para 3")
+
+### Estado de partida (item protegido)
+- Versão publicada antes da rodada: SHA-256 `6d58dd4434fb800a88a8b2b4d9e2fedd5d6a228a4bc705e8cebbe567d8f0c136` (42.004 bytes, abertura v2 com fecho longo).
+- Execução pela ROTA SEGURA (autorizada pelo Minoru em 08/12/2026 às 08:38): cópia em /tmp, publicação via API do GitHub. Diff completo contra a partida revisado linha a linha: SÓ tempos da abertura (CSS/JS) e, por ajuste posterior do Minoru, a frase de fecho da abertura. Diff de fatos = zero.
+
+### Novos tempos da abertura (relógio da própria abertura)
+- Novelo se desenhando: 0–0,8s (4 laços de 0,32s escalonados em 0 / 0,16 / 0,32 / 0,48s)
+- Novelo relaxa + linha calma sai dele: 0,8–1,4s (desfaz 0,6s desde 0,8s; linha 0,55s desde 0,85s)
+- Rostinho traço a traço: 1,4–2,0s (cabeça 1,4s; olhos 1,7/1,76s; sorriso 1,84s; perninhas 1,9s)
+- Nome emergindo do borrão: 1,6–2,3s (emerge 0,7s desde 1,6s); subtítulo desde 2,0s; linha desde 2,1s
+- Frase de fecho: 2,1–2,7s
+- Cortina sobe: 2,85s (fechaAbertura aos 2850ms); título do hero entra +300ms depois (medido: +312ms)
+- Redes ajustadas na mesma proporção: auto-ocultação CSS 6s → 4,5s; script externo de segurança 6,5s → 5s; fallbacks do título 4,6s → 3,15s e 7s → 5s
+- Mantidos intactos: pular por toque/clique/rolagem/tecla, visita repetida sem abertura, prefers-reduced-motion sem abertura, sem JS a página abre completa, halo respirando em 3,4s.
+
+### Ajuste no meio da rodada (Minoru, 08/12 09:11)
+- Ele recarregou o site e apontou: com 3s não dá pra ler a frase longa de fecho. O fecho da abertura trocou da frase de 30/09 ("Às vezes, para pertencer a um lugar novo...") pra frase curta dela: **"Meu trabalho é cuidar de você."** (entra aos 2,1s e fica até a cortina, legível na prova em movimento).
+- A frase longa NÃO saiu da página: segue como título do hero, onde já estava. A realocação dela pra seção Sobre fica pra rodada seguinte (revisão do Xavier), fora desta rodada. Diff desta troca: exatamente 1 linha (o texto da .ab-frase da abertura).
+
+### Validação (sobre os bytes finais)
+- SHA-256 do servido = local validado: `b568bccb0b8a5901aa8b8a26e3c918129c2d18c3657240c62bd8cbb4b1deac8c` (41.945 bytes; commits do index: 98c1dd6d tempos + 21ebc36a frase curta), conferido por curl na URL pública.
+- Tempos medidos no DOM (Playwright/Chromium, relógio da abertura): cortina (classe .fim) aos 2,85s; primeira palavra do título do hero visível +0,31s depois; abertura removida do DOM +1,10s após o início da subida (transição de 1s + margem). Na gravação: fecho curto completo e legível aos 2,85s do vídeo e cortina em subida aos 3,15s.
+- Salto = 0 presos em 1280/390/360 (rolagem completa; na checagem de 1280 os elementos em transição foram reconferidos após 3,5s: 0 sem a classe vis e 0 com opacidade < 0,99); overflow horizontal 0; contadores exatos 518, 151, 1.559; abertura fora do DOM ao fim.
+- Regressão dos protegidos nos bytes servidos: travessão "—" = 0; unsplash/pexels = 0; CTA wa.me/817013277497 presente 3×; formação (ENLACE, Academia Freudiana, IPD, kaunsera) presente; fotos reais dela no hero (confirmadas nas capturas da gravação).
+- Prova em movimento NOVA: `auditoria/abertura-prova.mp4` (4,6s, 390×844, screencast do Chromium via Playwright sobre os bytes finais, substituindo a anterior de 6,2s): cena → novelo → linha e rostinho → nome → fecho curto legível → cortina (~3s) → hero. Frames do vídeo conferidos um a um.
+- NÃO VERIFICADO: render direto da URL pública no navegador headless desta VM (o túnel bloqueia o github.io no navegador; Google Fonts não carrega neste ambiente e as capturas locais usam a fonte serifada de reserva — no ar, a Fraunces carrega). A prova no ar é a identidade de SHA-256 via curl, padrão das amostras anteriores.
