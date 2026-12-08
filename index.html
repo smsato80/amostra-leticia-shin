@@ -261,6 +261,8 @@ footer{background:var(--night2);color:#d9bcc4;padding:44px 22px 40px;text-align:
 footer .f-nome{font-family:'Fraunces',serif;font-size:1.25rem;color:var(--cream)}
 footer p{margin-top:8px}
 .selo{margin:22px auto 0;max-width:560px;border:1px solid rgba(240,196,207,.30);border-radius:14px;padding:13px 18px;font-weight:700;color:#f0c4cf;font-size:.86rem}
+.rever-abertura{display:inline-block;margin:20px auto 0;background:transparent;border:1px solid rgba(240,196,207,.35);color:#d9bcc4;font-family:inherit;font-weight:700;font-size:.74rem;letter-spacing:.12em;padding:8px 18px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.rever-abertura:hover{background:rgba(240,196,207,.14);color:#f0c4cf;border-color:rgba(240,196,207,.6)}
 
 /* reveal endurecido: nada escondido sem JS */
 .js-rv [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
@@ -548,7 +550,23 @@ setTimeout(function(){
   <div class="f-nome">Letícia Shin</div>
   <p>Psicóloga e psicanalista · Terapia para a comunidade latina no Japão · Honjō, Saitama</p>
   <div class="selo">Site demonstrativo criado pela SatoTech. Esta não é a página oficial.</div>
+  <button class="rever-abertura" id="reverAbertura" type="button">↺ Rever abertura</button>
 </footer>
+<script>
+/* Rever abertura (recurso provisório da amostra): limpa a marca de visita e recarrega,
+   e a abertura roda de novo desde o início. Com movimento reduzido, só volta ao topo. */
+(function(){
+  var b = document.getElementById('reverAbertura');
+  if(!b) return;
+  b.addEventListener('click', function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ window.scrollTo(0,0); return; }
+    try{ localStorage.removeItem('leticiaAberturaVista'); }catch(e){}
+    if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0,0);
+    location.reload();
+  });
+})();
+</script>
 
 <script>
 (function(){
