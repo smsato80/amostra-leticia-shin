@@ -46,6 +46,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,250,2
 .header-in{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px}
 .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.28rem;color:var(--ink);text-decoration:none;line-height:1.05}
 .logo small{display:block;font-family:'Nunito Sans',sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.24em;color:var(--rose);text-transform:uppercase;margin-top:3px}
+.selo-proposta{font-size:.64rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep);background:var(--blush);border:1.5px solid var(--blush3);padding:6px 12px;border-radius:999px;white-space:nowrap}
 nav{margin-left:auto;display:flex;gap:26px}
 nav a{text-decoration:none;font-weight:700;font-size:.92rem;color:var(--ink-soft)}
 nav a:hover{color:var(--rose-deep)}
@@ -54,7 +55,14 @@ nav a:hover{color:var(--rose-deep)}
 .btn.zap{background:#3d9970;box-shadow:0 12px 26px rgba(61,153,112,.30)}
 .btn.zap:hover{background:#2f7d5a}
 .btn-header{padding:10px 19px;font-size:.88rem}
-@media(max-width:820px){nav{display:none}.btn-header{margin-left:auto}}
+@media(max-width:820px){
+  .header-in{flex-wrap:wrap;padding:11px 18px 12px;row-gap:9px;column-gap:12px}
+  .btn-header{display:none}
+  nav{display:flex;order:3;flex-basis:100%;gap:16px;margin-left:0}
+  nav a{font-size:.84rem;white-space:nowrap}
+  nav .nav-extra{display:none}
+  section[id]{scroll-margin-top:122px}
+}
 
 /* ---------- abertura cinematográfica v2 ---------- */
 .abertura{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 120% at 50% 30%,#5a2c3e 0%,#42202f 52%,#2b121e 100%);display:flex;align-items:center;justify-content:center;animation:aberturaSome .8s ease 4.5s forwards;overflow:hidden}
@@ -86,6 +94,8 @@ nav a:hover{color:var(--rose-deep)}
 .ab-sub{font-size:.74rem;font-weight:800;letter-spacing:.34em;color:var(--rose-soft);text-transform:uppercase;margin-top:12px;opacity:0;animation:emergeSimples .5s ease 2s forwards}
 .ab-linha{width:64px;height:2px;background:var(--rose-soft);margin:22px auto 0;border-radius:2px;transform:scaleX(0);animation:linhaCresce .5s ease 2.1s forwards}
 .ab-frase{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.08rem,3.4vw,1.38rem);line-height:1.5;color:#f3d9de;max-width:34ch;margin:20px auto 0;opacity:0;animation:emergeSimples .6s ease 2.1s forwards}
+.ab-pular{position:absolute;right:18px;bottom:18px;z-index:5;background:rgba(42,22,31,.25);border:1px solid rgba(240,196,207,.5);color:#f0c4cf;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;padding:9px 17px 9px 20px;border-radius:999px;cursor:pointer;opacity:0;animation:emergeSimples .5s ease 1.1s forwards;transition:background .3s}
+.ab-pular:hover{background:rgba(240,196,207,.18)}
 @keyframes emerge{to{filter:blur(0);opacity:1;letter-spacing:.01em;transform:scale(1)}}
 @keyframes emergeSimples{to{opacity:1}}
 @keyframes linhaCresce{to{transform:scaleX(1)}}
@@ -105,12 +115,16 @@ nav a:hover{color:var(--rose-deep)}
 .percurso li:last-child{border-bottom:0}
 .percurso li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--rose-soft)}
 .mini-cita{font-family:'Fraunces',serif;font-style:italic;color:var(--rose-deep);margin-top:14px;font-size:1.03rem;line-height:1.5}
+.vivencia{margin-top:24px;background:linear-gradient(160deg,var(--blush2),var(--blush));border:1px solid #f3e2e6;border-left:4px solid var(--rose);border-radius:16px;padding:22px 24px}
+.vivencia p{color:var(--ink);font-size:1.03rem;line-height:1.6}
+.cita-sobre{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--rose-deep);margin-top:28px;padding-left:20px;border-left:3px solid var(--rose-soft)}
+.cita-sobre cite{display:block;margin-top:9px;font-family:'Nunito Sans',sans-serif;font-style:normal;font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
 .hero-veu2{position:absolute;inset:0;background:radial-gradient(90% 60% at 30% 78%,rgba(46,24,33,.42),transparent 70%)}
-.hero-in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:150px 22px 120px;width:100%}
+.hero-in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:150px 22px 88px;width:100%}
 .kicker{font-size:.74rem;font-weight:800;letter-spacing:.30em;text-transform:uppercase;color:#f0c4cf}
-.hero h1{font-size:clamp(2rem,5.6vw,3.9rem);line-height:1.16;font-weight:600;color:var(--cream);max-width:15em;margin:18px 0 6px;text-shadow:0 2px 26px rgba(20,8,13,.45)}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.3rem);line-height:1.12;font-weight:600;color:var(--cream);max-width:15em;margin:16px 0 4px;text-shadow:0 2px 26px rgba(20,8,13,.45)}
 .hero h1 .w{display:inline-block}
-.hero-autor{font-family:'Fraunces',serif;font-style:italic;color:#f0c4cf;font-size:1.05rem}
+.hero-autor{font-family:'Fraunces',serif;font-style:italic;color:#f0c4cf;font-size:clamp(1.2rem,2.6vw,1.45rem);margin-top:4px}
 .hero-lead{color:#f7e8ea;font-size:clamp(1.02rem,2.2vw,1.22rem);max-width:34em;margin:20px 0 30px;text-shadow:0 1px 14px rgba(20,8,13,.5)}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .btn-claro{background:rgba(255,250,248,.14);color:var(--cream);border:1.5px solid rgba(255,248,243,.65);box-shadow:none;backdrop-filter:blur(4px)}
@@ -118,24 +132,20 @@ nav a:hover{color:var(--rose-deep)}
 .selo-foto{position:absolute;right:14px;bottom:14px;z-index:3;background:rgba(42,22,31,.72);color:#f7e8ea;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:5px 11px;border-radius:999px;text-transform:uppercase}
 @media(max-width:640px){
   .hero{flex-direction:column;align-items:stretch;justify-content:flex-start}
-  .hero-foto{position:relative;height:47svh;flex:none;transform:none}
+  .hero-foto{position:relative;height:42svh;flex:none;transform:none}
   .hero-foto img{object-position:50% 30%}
-  .hero-veu{bottom:auto;height:47svh;background:linear-gradient(180deg,rgba(46,24,33,.30) 0%,rgba(46,24,33,.08) 52%,rgba(46,24,33,.62) 100%)}
+  .hero-veu{bottom:auto;height:42svh;background:linear-gradient(180deg,rgba(46,24,33,.30) 0%,rgba(46,24,33,.08) 52%,rgba(46,24,33,.62) 100%)}
   .hero-veu2{display:none}
-  .hero-in{padding:36px 22px 104px}
+  .hero-in{padding:24px 22px 64px}
 }
 .pulso{position:relative}
 .pulso::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(255,255,255,.55);animation:pulso 2.6s ease-out infinite}
 @keyframes pulso{0%{transform:scale(.96);opacity:.9}70%{transform:scale(1.14);opacity:0}100%{opacity:0}}
 
-/* faixa de números */
-.numeros{position:relative;z-index:5;max-width:1020px;margin:-58px auto 0;padding:0 22px}
-.numeros-card{background:var(--night);border-radius:22px;box-shadow:var(--sombra);display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
-.numero{padding:26px 16px;text-align:center;color:var(--cream)}
-.numero+.numero{border-left:1px solid rgba(240,196,207,.16)}
-.numero>span{font-family:'Fraunces',serif;font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:700;color:#f0c4cf;display:block;line-height:1}
-.numero small{display:block;margin-top:8px;font-size:.8rem;font-weight:700;color:#e9ccd3;letter-spacing:.04em}
-@media(max-width:560px){.numeros-card{grid-template-columns:1fr 1fr 1fr}.numero{padding:20px 6px}.numero small{font-size:.68rem}}
+/* linha discreta de números */
+.numeros{position:relative;z-index:5;max-width:1020px;margin:0 auto;padding:28px 22px 2px}
+.numeros-linha{text-align:center;color:var(--ink-soft);font-size:.94rem;font-weight:700;letter-spacing:.02em}
+.numeros-linha b{font-family:'Fraunces',serif;color:var(--rose-deep);font-size:1.08rem;font-weight:700}
 
 /* marquee */
 .marquee{background:var(--blush);padding:34px 0 6px;overflow:hidden}
@@ -222,6 +232,17 @@ h2{font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:1.18;font-weight:600;margin:
 .cont p{color:#ecdade;font-size:.97rem;margin-top:10px}
 .cont .vai{margin-top:18px;font-weight:800;font-size:.9rem;color:#fff}
 
+.eps{margin-top:30px}
+.eps-rotulo{font-weight:800;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.ep-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.ep-grid{grid-template-columns:1fr}}
+.ep{background:var(--paper);border:1px solid #f3e2e6;border-radius:22px;padding:26px 28px;text-decoration:none;display:block;transition:transform .35s ease,box-shadow .35s ease}
+.ep:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(140,58,82,.13)}
+.ep .ep-meta{font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.ep h3{font-size:1.3rem;font-weight:600;line-height:1.3;margin:10px 0 8px;color:var(--ink)}
+.ep p{color:var(--ink-soft);font-size:.98rem}
+.ep .vai{margin-top:16px;font-weight:800;font-size:.9rem;color:var(--rose-deep)}
+
 /* contato */
 .contato{background:linear-gradient(170deg,var(--night) 0%,var(--night2) 100%);color:var(--cream);text-align:center}
 .contato h2{margin-left:auto;margin-right:auto;color:var(--cream)}
@@ -281,6 +302,7 @@ footer p{margin-top:8px}
     <div class="ab-linha"></div>
     <div class="ab-frase">Meu trabalho é cuidar de você.</div>
   </div>
+  <button class="ab-pular" id="abPular" type="button">Pular</button>
 </div>
 <script>
 /* rede de segurança externa da abertura: se o script principal não rodar,
@@ -296,11 +318,12 @@ setTimeout(function(){
 <header>
   <div class="header-in">
     <a class="logo" href="#topo">Letícia Shin<small>Terapia no Japão</small></a>
+    <span class="selo-proposta">Proposta de site</span>
     <nav>
       <a href="#sobre">Sobre</a>
       <a href="#atendimento">Atendimento</a>
       <a href="#para-quem">Para quem</a>
-      <a href="#conteudo">Conteúdo</a>
+      <a href="#conteudo" class="nav-extra">Conteúdo</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-header" href="https://wa.me/817013277497" target="_blank" rel="noopener" id="btnHeaderZap">WhatsApp</a>
@@ -314,11 +337,11 @@ setTimeout(function(){
   <div class="hero-veu2"></div>
   <div class="hero-in">
     <div class="kicker" data-rv>Psicóloga e psicanalista · Honjō, Saitama</div>
-    <h1 data-split>Às vezes, para pertencer a um lugar novo, é preciso poder sentir falta do antigo.</h1>
+    <h1 data-split>Terapia no Japão</h1>
     <div class="hero-autor" data-rv>Letícia Shin</div>
     <p class="hero-lead" data-rv>Terapia em português e espanhol para a comunidade latina no Japão. Presencial em Honjō e online, para onde você estiver.</p>
     <div class="hero-ctas" data-rv>
-      <a class="btn zap magnet pulso" href="https://wa.me/817013277497" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      <a class="btn zap magnet pulso" href="https://wa.me/817013277497" target="_blank" rel="noopener">Consultar horários</a>
       <a class="btn btn-claro" href="#atendimento">Conheça o atendimento</a>
     </div>
   </div>
@@ -326,11 +349,7 @@ setTimeout(function(){
 
 <!-- NÚMEROS -->
 <div class="numeros">
-  <div class="numeros-card" data-rv>
-    <div class="numero"><span data-count="518">518</span><small>vídeos no YouTube</small></div>
-    <div class="numero"><span data-count="151">151</span><small>episódios de podcast</small></div>
-    <div class="numero"><span data-count="1559">1.559</span><small>publicações no Instagram</small></div>
-  </div>
+  <div class="numeros-linha" data-rv><b>518</b> vídeos no YouTube &nbsp;·&nbsp; <b>151</b> episódios de podcast &nbsp;·&nbsp; <b>1.559</b> publicações no Instagram</div>
 </div>
 
 <!-- MARQUEE -->
@@ -352,6 +371,10 @@ setTimeout(function(){
       <h2 data-rv>Um espaço para pensar a vida entre culturas</h2>
       <p class="texto" data-rv>Sou uma psicóloga brasileira morando no Japão, graduada no Brasil em 2016. Meu trabalho é voltado para quem precisou deixar o seu país e reconstruir a vida em outro lugar, com outra língua, outros costumes e uma saudade que nem sempre cabe nas palavras.</p>
       <p class="texto" data-rv>No Japão, me dedico à clínica da imigração. Trabalhando como kaunsera, realizo atendimentos à comunidade latina há dois anos, e compartilho reflexões sobre imigração, relacionamentos, trabalho, família, pertencimento e saúde mental. Recebo cada pessoa no seu tempo, na sua língua: em português ou em espanhol.</p>
+      <div class="vivencia" data-rv>
+        <p>Antes de atender no Japão, eu vivi o Japão de quem chega: trabalhei em fábricas, passei pelo choque cultural, pela saudade de casa e pelo recomeço numa língua que não era a minha. Em 2026, completei três anos de imigração. É dessa travessia que nasce a minha escuta.</p>
+      </div>
+      <blockquote class="cita-sobre" data-rv>Às vezes, para pertencer a um lugar novo, é preciso poder sentir falta do antigo.<cite>Letícia Shin</cite></blockquote>
       <p class="texto" data-rv>Pós-graduanda em Psicanálise da Criança e do Adolescente, atendo adultos, crianças e adolescentes.</p>
       <div class="chips" data-rv>
         <span class="chip">Português</span>
@@ -478,6 +501,23 @@ setTimeout(function(){
         <div class="vai">Seguir o perfil →</div>
       </a>
     </div>
+    <div class="eps" data-rv>
+      <div class="eps-rotulo">Ouça a voz dela · Podcast Terapia no Japão</div>
+      <div class="ep-grid">
+        <a class="ep" href="https://podcasters.spotify.com/pod/show/letcia-shin3/episodes/92---COMPLETEI-3-ANOS-DE-IMIGRAO-EM-SOLO-JAPONS-e3p8bmk" target="_blank" rel="noopener">
+          <div class="ep-meta">Episódio 92 · 6 min</div>
+          <h3>Completei 3 anos de imigração em solo japonês</h3>
+          <p>Ela conta a própria travessia: o trabalho na fábrica, o choque cultural, a saudade da família e o que muda para sempre em quem migra.</p>
+          <div class="vai">Ouvir no Spotify →</div>
+        </a>
+        <a class="ep" href="https://podcasters.spotify.com/pod/show/letcia-shin3/episodes/111---FAMLIA-NO-BRASIL---IMIGRAR-TAMBM--SOBRE-QUEM-FICOU-e3pgemc" target="_blank" rel="noopener">
+          <div class="ep-meta">Episódio 111 · 12 min</div>
+          <h3>Família no Brasil: imigrar também é sobre quem ficou</h3>
+          <p>Todo mundo fala da dor de quem migra. Ela para para escutar também a dor de quem viu o outro embarcar e ficou.</p>
+          <div class="vai">Ouvir no Spotify →</div>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -526,6 +566,8 @@ setTimeout(function(){
   }
   if(ab){
     window.__aberturaViva = true;
+    var pular = document.getElementById('abPular');
+    if(pular) pular.addEventListener('click', function(){ fechaAbertura(true); });
     if(reduz || document.documentElement.classList.contains('sem-abertura')){
       if(ab.parentNode) ab.parentNode.removeChild(ab);
     } else {
